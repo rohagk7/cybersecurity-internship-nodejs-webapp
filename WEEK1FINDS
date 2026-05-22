@@ -1,0 +1,109 @@
+# Week 1: Security Assessment Findings
+
+## Application Tested
+- **Name:** NodeJS-WebApp (Vulnerable Blog)
+- **Source:** https://github.com/ShahabCode/NodeJS-WebApp
+- **Platform:** Replit
+- **Date:** 17-05-2026
+- **Tester:** Roha
+
+## Tools Used
+- Manual testing (browser)
+- Browser Developer Tools (F12)
+- Replit Web View
+
+## Vulnerabilities Found
+
+### 1. Cross-Site Scripting (XSS)
+- **Location:** Registration form, Username field
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+- **Result:**  No popup
+- **Evidence:** Screenshot
+#2location
+- **Location:** Registration form, email field
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+  - **Result:**  No popup
+  - **Evidence:** Screenshot
+#3location
+- **Location:** Login form, email field
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+- **Result:**  No popup
+- **Evidence:** Screenshot
+#4location
+- **Location:** Profile form, Any text field
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+- **Result:**  No popup
+- **Evidence:** Screenshot
+#5location
+- **Location:** Create Post form, Title
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+- **Result:** popup appeared
+- **Evidence:** Screenshot
+- **Impact:** An attacker could steal user cookies, impersonate users, or deface the website
+- **How to Fix:** Sanitize all user inputs before displaying them
+#6location
+- **Location:** Create Post form, Content
+- **Test Input:** `&lt;script&gt;alert('XSS')&lt;/script&gt;`
+- **Result:** popup Appeared 
+- **Evidence:** Screenshot
+- **Impact:** An attacker could steal user cookies, impersonate users, or deface the website
+- **How to Fix:** Sanitize all user inputs before displaying them
+### 2. SQL Injection
+- **Location:** Login page
+- **Test Input:** `admin' OR '1'='1`
+- **Result:**  Login failed
+- **Evidence:** Screenshot 
+#2location
+- **Location:** Login page
+- **Test Input:** ' OR '1'='1`
+- **Result:**  Login failed
+- **Evidence:** Screenshot 
+#3location
+- **Location:** Login page
+- **Test Input:** admin' --
+- **Result:**  Login failed
+- **Evidence:** Screenshot 
+
+### 3. Weak Password Storage
+- **Evidence:** Database 
+- **How Stored:** Plain text 
+- **Severity:** High
+- **Impact:** If database leaks, all passwords are exposed
+- **How to Fix:** Use bcrypt to hash and salt passwords
+Method 3: Password Reset Test
+Click "Forgot password?"
+Enter your email
+App sends Key to input
+SCREENSHOT AVAILABLE
+
+### 4. Check for IDOR (Insecure Direct Object Reference)
+- **Location:** user profile link
+- **Result:**  Not found
+- **Evidence:** Screenshot 
+#2location
+- **Location:** user posts link
+- **Result:**  Not found
+- **Evidence:** Screenshot 
+
+### 5. Check for CSRF (Cross-Site Request Forgery)
+- **Location:** Change password link
+- **Result:**  VULNERABLE
+- **Evidence:** Screenshot 
+
+### 7.Check for File Upload Vulnerabilities
+- **Location:** Change pROFILE PHOTO 
+- **Result:**  safe 
+- **Evidence:** Screenshot 
+
+## Areas for Improvement
+1. Validate and sanitize all user inputs
+2. Use parameterized queries for database operations
+3. Hash passwords with bcrypt before storing
+4. Add CSRF tokens to all state-changing forms
+5. Validate file uploads (only allow images)
+6. Use HTTPS for all data transmission
+7. Don't expose detailed error messages to users
+8. Implement proper access controls (prevent IDOR)
+
+## Screenshots
+[List all screenshots you took with descriptions]
