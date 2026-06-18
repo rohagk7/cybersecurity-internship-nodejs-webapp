@@ -1,11 +1,11 @@
-modules = ["nodejs-20", "web"]
+modules = ["nodejs-20", "python-3.11", "web"]
 [agent]
 expertMode = true
 stack = "BEST_EFFORT_FALLBACK"
 
 [nix]
 channel = "stable-25_05"
-packages = ["psmisc"]
+packages = ["psmisc", "nmap", "u-root-cmds"]
 
 [workflows]
 runButton = "Project"

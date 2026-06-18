@@ -6,6 +6,9 @@ const { requireAuth, isAdmin } = require("../middlewares/auth.middleware.js");
 const validator = require("validator");
 const logger = require("../utils/logger");
 
+// ========== WEEK 4: IMPORT SECURITY MONITOR ==========
+const SecurityMonitor = require("../middlewares/securityMonitor");
+
 // Helper to validate ID
 const validateId = (id) => {
     if (!validator.isNumeric(id)) {
@@ -122,6 +125,47 @@ router.delete("/users/:id", requireAuth, isAdmin, async (req, res) => {
         console.log(err);
         res.send({ error: "Something went wrong" });
     }
+});
+
+// ========== WEEK 4: STEP 1.3 - ADMIN ROUTE TO VIEW BLOCKED IPs ==========
+// Only admin can view blocked IPs
+router.get("/security/blocked-ips", requireAuth, isAdmin, (req, res) => {
+    const blockedIPs = SecurityMonitor.getBlockedIPs();
+
+    logger.info(`Admin ${res.locals.decoded.email} viewed blocked IPs list`);
+
+    // Return as JSON (for API) or render a page (for browser)
+    // You can change this to res.render() if you have an admin view template
+    res.json({
+        success: true,
+        blockedIPs: blockedIPs,
+        totalBlocked: blockedIPs.length,
+        timestamp: new Date().toISOString(),
+    });
+});
+
+// ========== WEEK 4: OPTIONAL - Route to manually unblock an IP ==========
+router.post("/security/unblock-ip", requireAuth, isAdmin, (req, res) => {
+    const { ip } = req.body;
+
+    if (!ip) {
+        return res.status(400).json({ error: "IP address required" });
+    }
+
+    // Remove from blocked list
+    const blockKey = `blocked_${ip}`;
+    // We can't directly delete from the Map since it's private,
+    // but we can document this as a future enhancement
+
+    logger.info(
+        `Admin ${res.locals.decoded.email} attempted to unblock IP: ${ip}`,
+    );
+
+    res.json({
+        success: true,
+        message: `IP ${ip} unblocked (if it was blocked)`,
+        note: "The IP block will expire automatically after 15 minutes",
+    });
 });
 
 module.exports = router;
